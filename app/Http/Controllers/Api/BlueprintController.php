@@ -3,53 +3,43 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\Blueprint; 
-
+use App\Http\Requests\StoreBlueprintRequest;
+use App\Http\Resources\BlueprintResource;
+use App\Models\Blueprint;
 use Illuminate\Http\Request;
 
 class BlueprintController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        $blueprints=auth()->user()
-                          ->blueprints()
-                          ->latest()
-                          ->get();
-        return response()->json($blueprints);
+        $blueprints = auth()->user()
+            ->blueprints()
+            ->latest()
+            ->get();
+
+        return BlueprintResource::collection($blueprints);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    public function store(StoreBlueprintRequest $request)
     {
-        //
+        $blueprint = auth()->user()->blueprints()->create($request->validated());
+
+        return (new BlueprintResource($blueprint))
+            ->response()
+            ->setStatusCode(201);
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Blueprint $blueprint)
     {
-   return response()->json($blueprint);
-        
+        return new BlueprintResource($blueprint);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Blueprint $blueprint)
     {
         //
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function destroy(Blueprint $blueprint)
     {
         //
     }
