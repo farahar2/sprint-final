@@ -6,10 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class RawContent extends Model
 {
-    protected $fillable = [
-      'content',
-      'status'
-    ];
+  protected $fillable = [
+    'user_id',
+    'blueprint_id',
+    'contenu_brut',  
+    'statut',        
+];
 
   public function user(){
     return $this->belongsTo(User::class);
